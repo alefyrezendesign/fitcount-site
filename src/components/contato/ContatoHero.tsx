@@ -9,14 +9,14 @@ const ContatoHero = () => {
     <section className="relative w-full pt-4 pb-16 md:pt-6 md:pb-24 bg-transparent overflow-hidden">
       <div className="w-full px-4 md:px-8 xl:px-12 mx-auto">
         {/* Top Rounded Card */}
-        <div className="bg-primary-600 rounded-[32px] md:rounded-[48px] p-8 md:p-12 lg:p-16 flex flex-col items-start justify-center text-left relative overflow-hidden mb-16 md:mb-24 shadow-2xl shadow-primary-900/20 min-h-[350px] md:min-h-[400px]">
-          
+        <div className="bg-primary-600 rounded-[24px] md:rounded-[48px] p-6 sm:p-8 md:p-12 lg:p-16 flex flex-col items-start justify-center text-left relative overflow-hidden mb-12 md:mb-24 shadow-2xl shadow-primary-900/20 min-h-[300px] md:min-h-[400px]">
+
           {/* Background Image */}
           <div className="absolute inset-0 z-0 pointer-events-none">
-            <img 
-              src="/background/bg-contato.jpg" 
-              alt="Fundo Contato" 
-              className="w-full h-full object-cover" 
+            <img
+              src="/background/bg-contato.jpg"
+              alt="Fundo Contato"
+              className="w-full h-full object-cover"
               fetchPriority="high"
             />
           </div>
@@ -35,7 +35,7 @@ const ContatoHero = () => {
                 transition={{ duration: 0.6, delay: 0.3 }}
                 className="mb-6"
               >
-                <TypewriterBadge 
+                <TypewriterBadge
                   text="CONTATO"
                   icon={<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-white"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>}
                   inverted
@@ -49,19 +49,19 @@ const ContatoHero = () => {
                 transition={{ duration: 0.6 }}
                 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.1] text-left"
               >
-                Fale com nossos <br className="hidden md:block"/>
+                Fale com nossos <br className="hidden md:block" />
                 especialistas.
               </m.h1>
             </div>
 
-            <m.div 
+            <m.div
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.6, delay: 0.5 }}
               className="shrink-0 mt-8 md:mt-0 w-full md:w-auto"
             >
-              <button 
-                onClick={() => openModal()} 
+              <button
+                onClick={() => openModal()}
                 className="w-full sm:w-auto group inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full font-semibold text-[15px] transition-all shadow-sm hover:shadow-md bg-primary-500 text-white hover:bg-primary-400 cursor-pointer"
               >
                 Falar com especialista
@@ -76,7 +76,7 @@ const ContatoHero = () => {
 
         {/* Bottom Centered Statement with Avatars */}
         <div className="max-w-5xl mx-auto text-center pb-8 md:pb-16">
-          <m.h2 
+          <m.h2
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
@@ -96,7 +96,7 @@ const ContatoHero = () => {
 
             <span>Descubra o poder</span>
             <span>da inteligência em</span>
-            
+
             {/* Desktop Photos (Between text) */}
             <span className="hidden md:inline-flex items-center mx-2 bg-slate-800 rounded-full p-1.5 border border-slate-700 shadow-sm align-middle">
               <img src="/small-fotos-contato/small-fotos-contato-1.jpg" alt="Especialista 1" className="w-14 h-14 lg:w-16 lg:h-16 rounded-full border-[3px] border-slate-800 object-cover" />
@@ -106,21 +106,21 @@ const ContatoHero = () => {
                 +
               </div>
             </span>
-            
+
             <span>gestão fitness</span>
           </m.h2>
         </div>
 
         {/* Contact Form & Info Section */}
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-12 mt-8 md:mt-12">
-          
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-5 gap-6 md:gap-8 lg:gap-12 mt-6 md:mt-12">
+
           {/* Left Column - Contact Information */}
-          <m.div 
+          <m.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="lg:col-span-2 bg-primary-600 rounded-[24px] md:rounded-[32px] p-6 md:p-10 border-2 border-white/10 shadow-sm flex flex-col h-full"
+            className="lg:col-span-2 bg-primary-600 rounded-[24px] md:rounded-[32px] p-5 sm:p-6 md:p-10 border-2 border-white/10 shadow-sm flex flex-col h-full"
           >
             <h3 className="text-xl md:text-3xl font-bold text-white mb-6 md:mb-8">Informações de Contato</h3>
 
@@ -133,14 +133,14 @@ const ContatoHero = () => {
                 <div>
                   <h4 className="text-white font-semibold mb-0.5 md:mb-1 text-[15px] md:text-base">Telefones</h4>
                   <p className="text-white/80 text-[13px] md:text-base">
-                    (21) 2635-4903 <br/> 
+                    (21) 2635-4903 <br />
                     (21) 97180-7881
                   </p>
                 </div>
               </div>
-              
+
               <div className="w-full h-[1px] md:h-[2px] bg-white/10"></div>
-              
+
               {/* Email */}
               <div className="flex items-start gap-3 md:gap-4">
                 <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-primary-50 flex items-center justify-center shrink-0">
@@ -161,7 +161,7 @@ const ContatoHero = () => {
                 </div>
                 <div>
                   <h4 className="text-white font-semibold mb-0.5 md:mb-1 text-[15px] md:text-base">Horário de Atendimento</h4>
-                  <p className="text-white/80 text-[13px] md:text-base">Segunda a Quinta: 08h00 – 18h00<br/>Sexta: 08h00 – 17h00</p>
+                  <p className="text-white/80 text-[13px] md:text-base">Segunda a Quinta: 08h00 – 18h00<br />Sexta: 08h00 – 17h00</p>
                 </div>
               </div>
 
@@ -176,9 +176,9 @@ const ContatoHero = () => {
                   <div>
                     <h4 className="text-white font-semibold mb-0.5 md:mb-1 text-[15px] md:text-base">Matriz - Itaboraí</h4>
                     <p className="text-white/80 text-[13px] md:text-sm leading-relaxed">
-                      Prédio Hellix - Av. Vinte e Dois de Maio, 6331<br/>
-                      Bloco 1, 7º andar<br/>
-                      Jardim Imperial, Itaboraí - RJ<br/>
+                      Prédio Hellix - Av. Vinte e Dois de Maio, 6331<br />
+                      Bloco 1, 7º andar<br />
+                      Jardim Imperial, Itaboraí - RJ<br />
                       CEP: 24800-258
                     </p>
                   </div>
@@ -188,18 +188,17 @@ const ContatoHero = () => {
           </m.div>
 
           {/* Right Column - Form */}
-          <m.div 
+          <m.div
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="lg:col-span-3 bg-dark-900 rounded-[24px] md:rounded-[32px] p-6 md:p-10 lg:p-12 border-2 border-white/10 shadow-sm flex flex-col justify-center h-full"
+            className="lg:col-span-3 bg-[#0b1018] rounded-[24px] md:rounded-[32px] p-5 sm:p-6 md:p-10 lg:p-12 border border-white/10 shadow-[0_24px_60px_rgba(0,0,0,0.45)] flex flex-col justify-center h-full relative overflow-hidden"
           >
-            <div className="mb-6 md:mb-8">
-              <h3 className="text-2xl md:text-4xl font-bold text-white tracking-tight">Envie uma mensagem</h3>
+            <div className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-primary-500/10 blur-[90px]" />
+            <div className="relative z-10 w-full">
+              <ContatoForm />
             </div>
-
-            <ContatoForm />
           </m.div>
         </div>
 

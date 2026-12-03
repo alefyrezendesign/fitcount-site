@@ -1,7 +1,58 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { m, AnimatePresence } from 'framer-motion';
 import { Rocket, ShieldCheck, BarChart3, CalendarDays, TrendingUp, ChevronDown } from 'lucide-react';
-import { useModalSolucoes } from '../../hooks/useModalSolucoes';
+
+const dynamicSentences = [
+  'Ela precisa de margem protegida e segurança em cada operação fiscal.',
+  'Ela precisa de dados claros para tomar decisões estratégicas.',
+  'Ela precisa de previsibilidade para antecipar cenários com precisão.',
+  'Ela precisa de estrutura para escalar com rentabilidade e resultados reais.',
+];
+
+const longestSentence = dynamicSentences.reduce(
+  (longest, current) => (current.length > longest.length ? current : longest),
+  '',
+);
+
+function useDynamicTypewriter(targetText: string): string {
+  const [displayText, setDisplayText] = useState(targetText);
+  const currentTextRef = useRef(targetText);
+
+  useEffect(() => {
+    if (currentTextRef.current === targetText) return;
+    let cancelled = false;
+
+    const runAnimation = async () => {
+      const startText = currentTextRef.current;
+
+      // Apaga a frase anterior caractere por caractere
+      for (let i = startText.length; i >= 0; i--) {
+        if (cancelled) return;
+        const next = startText.substring(0, i);
+        currentTextRef.current = next;
+        setDisplayText(next);
+        await new Promise((resolve) => setTimeout(resolve, 14));
+      }
+
+      // Digita a nova frase (ou permanece vazio se todos os cards estiverem fechados)
+      for (let i = 1; i <= targetText.length; i++) {
+        if (cancelled) return;
+        const next = targetText.substring(0, i);
+        currentTextRef.current = next;
+        setDisplayText(next);
+        await new Promise((resolve) => setTimeout(resolve, 22));
+      }
+    };
+
+    void runAnimation();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [targetText]);
+
+  return displayText;
+}
 
 const items = [
   {
@@ -35,9 +86,20 @@ const items = [
 ];
 
 const EvolucaoMercado = () => {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
-  const { openModal } = useModalSolucoes();
-  const popupOpenedRef = useRef(false);
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const autoExpandedRef = useRef(false);
+  const autoExpandTimerRef = useRef<number | null>(null);
+
+  const targetSentence = openIndex !== null ? dynamicSentences[openIndex] ?? '' : '';
+  const typedSentence = useDynamicTypewriter(targetSentence);
+
+  useEffect(() => {
+    return () => {
+      if (autoExpandTimerRef.current !== null) {
+        window.clearTimeout(autoExpandTimerRef.current);
+      }
+    };
+  }, []);
 
   const toggleAccordion = (index: number) => {
     setOpenIndex(openIndex === index ? null : index);
@@ -52,14 +114,14 @@ const EvolucaoMercado = () => {
           <m.div 
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
+            viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.7 }}
             onViewportEnter={() => {
-              if (!popupOpenedRef.current) {
-                setTimeout(() => {
-                  openModal();
-                  popupOpenedRef.current = true;
-                }, 600);
+              if (!autoExpandedRef.current) {
+                autoExpandedRef.current = true;
+                autoExpandTimerRef.current = window.setTimeout(() => {
+                  setOpenIndex((prev) => (prev === null ? 0 : prev));
+                }, 700);
               }
             }}
             className="lg:w-[40%] mb-12 lg:mb-0 lg:sticky lg:top-32 z-10"
@@ -83,10 +145,26 @@ const EvolucaoMercado = () => {
                 <span className="font-light italic text-slate-500">evoluindo.</span>
               </h2>
               
-              {/* Subtítulo */}
-              <p className="text-[15px] md:text-[1.1rem] text-slate-600 font-medium leading-relaxed max-w-lg mx-auto lg:mx-0">
-                Sua academia não precisa apenas mudar de contabilidade. Ela precisa de dados claros e segurança em cada operação.
-              </p>
+              {/* Subtítulo dinâmico estilo typewriter vinculado ao accordion */}
+              <div className="grid text-[15px] md:text-[1.1rem] text-slate-600 font-medium leading-relaxed max-w-lg mx-auto lg:mx-0">
+                <p className="invisible col-start-1 row-start-1" aria-hidden="true">
+                  Sua academia não precisa apenas mudar de contabilidade.{' '}
+                  <span className="font-semibold">{longestSentence}</span>
+                </p>
+                <p className="col-start-1 row-start-1">
+                  Sua academia não precisa apenas mudar de contabilidade.
+                  {(typedSentence || openIndex !== null) && ' '}
+                  <span className="text-[#07111F] font-semibold">
+                    {typedSentence}
+                    <m.span
+                      animate={{ opacity: [1, 0] }}
+                      transition={{ duration: 0.7, repeat: Infinity }}
+                      aria-hidden="true"
+                      className="inline-block w-[2px] h-[17px] md:h-[19px] bg-primary-500 ml-1 align-middle"
+                    />
+                  </span>
+                </p>
+              </div>
               
             </div>
           </m.div>

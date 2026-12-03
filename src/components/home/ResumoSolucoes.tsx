@@ -1,6 +1,6 @@
 import { m } from 'framer-motion';
 import { useModalSolucoes } from '../../hooks/useModalSolucoes';
-import { Zap } from 'lucide-react';
+import { ArrowRight, Zap } from 'lucide-react';
 
 const solutions = [
   {
@@ -71,19 +71,20 @@ const ResumoSolucoes = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
-            className="w-full lg:w-auto flex-1 max-w-[680px] flex flex-col md:flex-row items-center justify-between bg-primary-500 rounded-3xl p-8 lg:px-10 lg:py-10 shadow-xl shadow-primary-500/20 gap-6"
+            className="w-full lg:w-auto flex-1 max-w-[680px] flex flex-col md:flex-row items-center justify-between bg-primary-500 rounded-3xl p-5 sm:p-8 lg:px-10 lg:py-10 shadow-xl shadow-primary-500/20 gap-5 sm:gap-6"
           >
             <span className="text-white text-base lg:text-xl font-medium text-center md:text-left">
               Quer estruturar e proteger <br className="block sm:hidden" /> seu negócio fitness?
             </span>
             <button
               onClick={() => openModal()}
-              className="group flex items-center gap-3 px-8 py-4 rounded-full bg-white text-primary-600 hover:bg-gray-50 transition-colors shadow-sm shrink-0 w-full md:w-auto justify-center"
+              className="group inline-flex items-center justify-center gap-2 sm:gap-2.5 px-5 sm:px-8 py-4 rounded-full bg-white text-primary-600 hover:bg-gray-50 transition-all duration-300 shadow-sm shrink-0 w-full md:w-fit font-semibold text-[14.5px] sm:text-[15px] whitespace-nowrap cursor-pointer"
             >
-              <span className="text-[15px] font-bold uppercase tracking-wide">Falar com consultor</span>
-              <div className="w-8 h-8 rounded-full bg-primary-50 flex items-center justify-center group-hover:bg-primary-100 transition-colors">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="text-primary-600"><path d="m9 18 6-6-6-6"/></svg>
-              </div>
+              <span>Falar com consultor</span>
+              <ArrowRight
+                size={18}
+                className="shrink-0 group-hover:translate-x-1 transition-transform duration-300"
+              />
             </button>
           </m.div>
         </div>

@@ -3,6 +3,10 @@ import { Outlet, useLocation } from 'react-router-dom';
 import MenuPrincipal from '../components/layout/MenuPrincipal';
 import Rodape from '../components/layout/Rodape';
 import BotaoFlutuante from '../components/layout/BotaoFlutuante';
+import { RDStationDiagnosticoGhost } from '../components/modals/RDStationDiagnosticoGhost';
+import { RDStationClubbeGhost } from '../components/modals/RDStationClubbeGhost';
+import { useModalSolucoes } from '../hooks/useModalSolucoes';
+import { useModalRxSolucoes } from '../hooks/useModalRxSolucoes';
 
 const ModalParceiro = lazy(() => import('../components/modals/ModalParceiro'));
 const ModalSolucoes = lazy(() => import('../components/modals/ModalSolucoes'));
@@ -38,6 +42,9 @@ const ScrollToTop = () => {
 };
 
 const MainLayout = () => {
+  const { ghostRef, setRdStatus } = useModalSolucoes();
+  const { clubbeGhostRef, setRdStatus: setClubbeRdStatus } = useModalRxSolucoes();
+
   return (
     <>
       <ScrollToTop />
@@ -49,6 +56,10 @@ const MainLayout = () => {
 
       <BotaoFlutuante />
       <Rodape />
+
+      {/* Instâncias únicas globais dos formulários ocultos RD Station */}
+      <RDStationDiagnosticoGhost ref={ghostRef} onStatusChange={setRdStatus} />
+      <RDStationClubbeGhost ref={clubbeGhostRef} onStatusChange={setClubbeRdStatus} />
       
       {/* Modals globais com lazy loading */}
       <Suspense fallback={null}>

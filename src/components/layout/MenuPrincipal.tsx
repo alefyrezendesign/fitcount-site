@@ -72,9 +72,10 @@ const MenuPrincipal = () => {
 
     const navLinks = [
         { name: 'Início', path: '/' },
-        { name: 'RX Análises', path: '/#rx-analises', isSubItem: true },
-        { name: 'Gestão e Performance', path: '/#gestao', isSubItem: true },
-        { name: 'Ecossistema RX', path: '/#rx-solucoes', isSubItem: true },
+        { name: 'Análise Profunda', path: '/#rx-analises', isSubItem: true },
+        { name: 'Estratégia', path: '/#estrategia', isSubItem: true },
+        { name: 'Soluções', path: '/#solucoes', isSubItem: true },
+        { name: 'Ecossistema CLUBBE', path: '/#rx-solucoes', isSubItem: true },
         { name: 'Depoimentos', path: '/#depoimentos', isSubItem: true },
         { name: 'Contato', path: '/contato' },
         { name: 'Trabalhe conosco', path: 'https://google.com.br', external: true },

@@ -211,7 +211,7 @@ const Depoimentos = () => {
         </div>
 
         {/* CTA Section */}
-        <div className="rounded-[2.5rem] p-8 sm:p-10 md:p-16 lg:p-20 flex flex-col lg:flex-row items-center justify-between gap-10 overflow-hidden relative isolate shadow-2xl shadow-primary-500/10">
+        <div className="rounded-[2.5rem] p-5 sm:p-10 md:p-16 lg:p-20 flex flex-col lg:flex-row items-center justify-between gap-8 sm:gap-10 overflow-hidden relative isolate shadow-2xl shadow-primary-500/10">
           
           {/* Video Background */}
           <div className="absolute inset-0 -z-10 w-full h-full bg-dark-900">
@@ -242,16 +242,14 @@ const Depoimentos = () => {
 
           <div className="w-full lg:w-auto flex justify-center lg:justify-end relative z-10 shrink-0">
             <button
-              onClick={() => {
-                window.dispatchEvent(new CustomEvent('open-painel-diagnostico'));
-                openModal();
-              }}
-              className="group flex items-center justify-center gap-4 px-8 py-4 lg:px-10 lg:py-5 rounded-full font-bold text-[15px] bg-[#070b11] text-white hover:bg-black transition-all duration-300 w-full sm:w-auto hover:shadow-[0_0_30px_rgba(0,0,0,0.5)] border border-white/5 hover:border-white/10"
+              onClick={() => openModal()}
+              className="group inline-flex items-center justify-center gap-2 sm:gap-2.5 px-5 sm:px-8 py-4 rounded-full font-semibold text-[14.5px] sm:text-[15px] whitespace-nowrap bg-[#070b11] text-white hover:bg-black transition-all duration-300 w-full sm:w-fit hover:shadow-[0_0_30px_rgba(0,0,0,0.5)] border border-white/5 hover:border-white/10 cursor-pointer"
             >
-              <span className="tracking-wide uppercase">Solicitar um diagnóstico</span>
-              <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-primary-500 transition-colors">
-                <ArrowRight size={16} className="text-white group-hover:translate-x-0.5 transition-transform" />
-              </div>
+              <span>Solicitar um diagnóstico</span>
+              <ArrowRight
+                size={18}
+                className="shrink-0 group-hover:translate-x-1 transition-transform duration-300"
+              />
             </button>
           </div>
         </div>

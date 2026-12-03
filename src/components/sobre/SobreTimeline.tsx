@@ -14,7 +14,7 @@ const timelineEvents = [
   },
   {
     year: "2019",
-    title: "Ecossistema RX",
+    title: "CLUBBE",
     description: "Nascimento da holding Fitcount Group, integrando tecnologia, contabilidade e consultoria."
   },
   {

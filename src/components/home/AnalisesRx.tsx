@@ -119,7 +119,7 @@ const AnalisesRx = () => {
                   <Eye size={14} strokeWidth={2.5} />
                 </span>
                 <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-primary-700">
-                  RX Análise
+                  Audittar
                 </span>
               </div>
 
@@ -138,12 +138,12 @@ const AnalisesRx = () => {
               {/* CTA */}
               <button
                 onClick={() => openModal()}
-                className="group inline-flex items-center justify-center gap-2.5 px-8 py-4 bg-primary-500 text-white rounded-full font-semibold text-[15px] hover:bg-primary-600 hover:shadow-lg hover:shadow-primary-600/25 transition-all duration-300 w-full md:w-fit"
+                className="group inline-flex items-center justify-center gap-2 sm:gap-2.5 px-5 sm:px-8 py-4 bg-primary-500 text-white rounded-full font-semibold text-[14.5px] sm:text-[15px] whitespace-nowrap hover:bg-primary-600 hover:shadow-lg hover:shadow-primary-600/25 transition-all duration-300 w-full md:w-fit cursor-pointer"
               >
                 <span>Solicitar um diagnóstico</span>
                 <ArrowRight
                   size={18}
-                  className="group-hover:translate-x-1 transition-transform duration-300"
+                  className="shrink-0 group-hover:translate-x-1 transition-transform duration-300"
                 />
               </button>
 
