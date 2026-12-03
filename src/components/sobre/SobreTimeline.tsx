@@ -39,6 +39,12 @@ const timelineEvents = [
   }
 ];
 
+interface TimelineEvent {
+  year: string;
+  title: string;
+  description: string;
+}
+
 const TimelineItem = ({ 
   event, 
   index, 
@@ -46,7 +52,7 @@ const TimelineItem = ({
   trackGeometry,
   isDesktop
 }: { 
-  event: any, 
+  event: TimelineEvent, 
   index: number, 
   progress: MotionValue<number>,
   trackGeometry: { initialWidth: number, totalWidth: number },

@@ -62,7 +62,12 @@ const servicos = [
   }
 ];
 
-const SolutionItem = ({ servico, index }: { servico: any, index: number }) => {
+interface ServicoItem {
+  title: string;
+  desc: string;
+}
+
+const SolutionItem = ({ servico, index }: { servico: ServicoItem; index: number }) => {
   const ref = useRef(null);
   
   // O isOn agora é reativo ao scroll. 

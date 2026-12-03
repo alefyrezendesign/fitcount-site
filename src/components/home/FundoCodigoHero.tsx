@@ -74,10 +74,10 @@ export const FundoCodigoHero = ({ progress, inverted = false, isOptimized = fals
         const el = barsRef.current[index];
         if (el) {
           // Base height interpolated by scroll
-          let baseHeight = bar.initialHeight * (1 - p) + bar.targetHeight * p;
+          const baseHeight = bar.initialHeight * (1 - p) + bar.targetHeight * p;
           
           // Amplitude increases as we scroll to make animation more intense
-          let currentAmplitude = bar.baseAmplitude + (p * 12); 
+          const currentAmplitude = bar.baseAmplitude + (p * 12); 
           
           // Organic independent oscillation
           const oscillation = Math.sin(t * bar.speed + bar.phase) * currentAmplitude;

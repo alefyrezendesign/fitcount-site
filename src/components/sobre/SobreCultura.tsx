@@ -1,9 +1,20 @@
 import { useRef } from 'react';
-import { m, useScroll, useTransform, useSpring  } from 'framer-motion';
-import { Target, Eye, Heart, Lightbulb, Landmark, Trophy, Shield, Scale, Handshake, TrendingUp, Rocket, BookOpen, Users, Star, Link, Pill, Store } from 'lucide-react';
+import { m, useScroll, useTransform, useSpring, type MotionValue } from 'framer-motion';
+import { Target, Eye, Heart, Lightbulb, Landmark, Trophy, Shield, Scale, Handshake, TrendingUp, Rocket, BookOpen, Users, Star, Link, Pill, Store, type LucideIcon } from 'lucide-react';
 import SectionHeader from '../ui/SectionHeader';
 
-const WordPill = ({ text, icon: Icon, bottom, left, targetRotate, delay, scrollYProgress, isFirst }: any) => {
+interface WordPillProps {
+  text: string;
+  icon: LucideIcon;
+  bottom: string;
+  left: string;
+  targetRotate: number;
+  delay: number;
+  scrollYProgress: MotionValue<number>;
+  isFirst?: boolean;
+}
+
+const WordPill = ({ text, icon: Icon, bottom, left, targetRotate, delay, scrollYProgress, isFirst }: WordPillProps) => {
   // Início e fim da queda controlada pelo scroll
   const startDrop = 0.65 + delay;
   const land = startDrop + 0.12; 

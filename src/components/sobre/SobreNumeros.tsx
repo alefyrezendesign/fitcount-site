@@ -57,7 +57,14 @@ const Counter = ({ value, prefix, suffix, align = 'center' }: { value: number; p
   );
 };
 
-const StatBlock = ({ stat, align, idx }: { stat: any, align: 'left' | 'right' | 'center', idx: number }) => {
+interface StatItem {
+  value: number;
+  label: string;
+  prefix: string;
+  suffix: string;
+}
+
+const StatBlock = ({ stat, align, idx }: { stat: StatItem; align: 'left' | 'right' | 'center'; idx: number }) => {
   const alignClass = align === 'right' ? 'items-end text-right' : align === 'left' ? 'items-start text-left' : 'items-center text-center';
 
   return (
