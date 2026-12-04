@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://rxanalises.com.br/sitemap.xml
+Sitemap: https://fitcount.com.br/sitemap.xml

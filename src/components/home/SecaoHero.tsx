@@ -1,3 +1,4 @@
+import { BackgroundVideo } from '../ui/BackgroundVideo';
 import { m, useScroll, useTransform } from 'framer-motion';
 import { useRef } from 'react';
 import { useModalSolucoes } from '../../hooks/useModalSolucoes';
@@ -20,19 +21,7 @@ const SecaoHero = () => {
       <section className="sticky top-0 w-full h-screen bg-dark-950 flex flex-col items-center justify-center overflow-hidden isolate pt-24 md:pt-0 pb-10 md:pb-0">
         
         {/* Video Background (Full Screen) */}
-        <video 
-          autoPlay 
-          loop 
-          muted 
-          playsInline 
-          className="absolute inset-0 w-full h-full object-cover z-0 grayscale"
-        >
-          {/* Vídeo local de academia fornecido pelo usuário */}
-          <source src="/background/background-hero.mp4" type="video/mp4" />
-        </video>
-        
-        {/* Overlay para contraste e tom azulado do fundo */}
-        <div className="absolute inset-0 bg-dark-950/70 z-0" />
+        <BackgroundVideo src="/background/background-hero.mp4" mobileSrc="/background/background-hero-mobile.mp4" poster="/background/background-hero-poster.webp" mobilePoster="/background/background-hero-mobile-poster.webp" className="absolute inset-0 w-full h-full object-cover z-0" />
 
         <m.div style={{ scale, opacity }} className="container mx-auto px-6 md:px-10 h-full flex flex-col items-center justify-center z-10 w-full relative text-center">
         

@@ -43,14 +43,14 @@ const ContatoMapa = () => {
             {unidades.map((loc, i) => (
               <div 
                 key={i}
-                className="flex items-center p-4 md:p-8 bg-dark-900 border border-white/10 rounded-[20px] md:rounded-[24px] shadow-sm"
+                className="flex items-center p-4 md:p-8 bg-[#0b1018] border border-white/5 rounded-[20px] md:rounded-[24px] shadow-sm"
               >
                 <div className="relative shrink-0 mr-4 md:mr-8">
                   <div className="w-12 h-12 md:w-16 md:h-16 rounded-full border border-white/5 shadow-sm bg-primary-500/20 flex items-center justify-center text-primary-400">
                     <MapPin className="w-5 h-5 md:w-6 md:h-6 stroke-[2]" />
                   </div>
                   {/* Small visual element: Flag */}
-                  <div className="absolute -bottom-1 -right-1 md:-bottom-2 md:-right-2 w-7 h-7 md:w-9 md:h-9 bg-dark-900 rounded-full shadow-sm border-[2px] md:border-[3px] border-dark-900 overflow-hidden flex items-center justify-center">
+                  <div className="absolute -bottom-1 -right-1 md:-bottom-2 md:-right-2 w-7 h-7 md:w-9 md:h-9 bg-[#0b1018] rounded-full shadow-sm border-[2px] md:border-[3px] border-[#0b1018] overflow-hidden flex items-center justify-center">
                     <img 
                       src={`https://flagcdn.com/w40/${loc.flagCode}.png`} 
                       alt={`Bandeira ${loc.pais}`} 

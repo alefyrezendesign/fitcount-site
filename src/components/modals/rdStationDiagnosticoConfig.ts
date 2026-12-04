@@ -31,7 +31,6 @@ export const INITIAL_DIAGNOSTICO_FIELDS: DiagnosticoFormFields = {
 export interface SegmentOption {
   value: string;
   label: string;
-  subtitle: string;
   iconName:
     | 'Dumbbell'
     | 'Flame'
@@ -46,43 +45,36 @@ export const SEGMENTOS_NEGOCIO: readonly SegmentOption[] = [
   {
     value: 'Academia',
     label: 'Academia',
-    subtitle: 'Musculação e fitness tradicional',
     iconName: 'Dumbbell',
   },
   {
     value: 'Cross Training',
     label: 'Cross Training',
-    subtitle: 'Boxes e treinos de alta intensidade',
     iconName: 'Flame',
   },
   {
     value: 'Studio de Pilates',
     label: 'Studio de Pilates',
-    subtitle: 'Atendimento personalizado e estúdios',
     iconName: 'HeartPulse',
   },
   {
     value: 'Academia de lutas e artes marciais',
     label: 'Academia de lutas e artes marciais',
-    subtitle: 'Jiu-jitsu, muay thai, boxe e afins',
     iconName: 'Swords',
   },
   {
     value: 'Centro de treinamento esportivo',
     label: 'Centro de treinamento esportivo',
-    subtitle: 'Performance, funcional e modalidades',
     iconName: 'Trophy',
   },
   {
     value: 'Redes e franquias fitness',
     label: 'Redes e franquias fitness',
-    subtitle: 'Operações multiunidades em expansão',
     iconName: 'Building2',
   },
   {
     value: 'Outros negócios fitness',
     label: 'Outros negócios fitness',
-    subtitle: 'Assessorias, natação, dança e outros',
     iconName: 'LayoutGrid',
   },
 ] as const;

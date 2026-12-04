@@ -1,46 +1,48 @@
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
-  # Define a base para as regras de reescrita (Raiz do domínio)
+  # Site publicado na raiz do domínio.
   RewriteBase /
 
-  # (Opcional) Forçar HTTPS - Descomente as linhas abaixo se precisar forçar HTTPS via htaccess
-  # RewriteCond %{HTTPS} off
-  # RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
-
-  # (Opcional) Forçar WWW (ou remover WWW) - Descomente para forçar WWW
-  # RewriteCond %{HTTP_HOST} ^rxanalises\.com\.br [NC]
-  # RewriteRule ^(.*)$ https://www.rxanalises.com.br/$1 [L,R=301,NC]
-
-  # Se a requisição for para o index.html, interrompe (não reescreve)
   RewriteRule ^index\.html$ - [L]
+  RewriteRule ^sobre/?$ - [G,L]
+  RewriteRule ^background/(bg-foto-frase|bg-contato|bg-consultor-02|bg-impacto)\.jpg$ /background/$1.webp [R=301,L]
+  RewriteRule ^(?:assets|background|logo|small-fotos-contato)/ - [L]
 
-  # Se o arquivo ou diretório físico existir (ex: /assets/index-xxxx.js), serve o arquivo de fato
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteCond %{REQUEST_FILENAME} !-l
 
-  # Caso contrário (rotas criadas no frontend), redireciona sempre para o index.html (SPA Fallback)
+  # Fallback das rotas do React Router.
   RewriteRule . /index.html [L]
 </IfModule>
 
 <IfModule mod_expires.c>
   ExpiresActive On
 
-  # Cache FORTE de arquivos estáticos gerados com hash pelo Vite (JS, CSS, Imagens, Fontes)
-  # O Vite gera nomes únicos (ex: main-a3fb4.js) a cada build, então podemos salvar na máquina do usuário para sempre.
-  <FilesMatch "\.(js|css|woff2?|eot|ttf|png|jpe?g|gif|svg|ico|webp)$">
-    ExpiresDefault "access plus 1 year"
-    Header append Cache-Control "public, max-age=31536000, immutable"
+  <FilesMatch "\.(js|css|woff2?|eot|ttf|png|jpe?g|gif|svg|ico|webp|mp4)$">
+    ExpiresDefault "access plus 1 day"
   </FilesMatch>
 
-  # Cache BAIXO (ou nenhum) para o index.html 
-  # Garante que quando você subir o deploy novo, o Google Chrome vai ver o novo index.html 
-  # e enxergar a importação do "main-NOVO_HASH.js" no mesmo segundo! Sem tela em branco de cache velho.
   <FilesMatch "^(index\.html)$">
     ExpiresDefault "access plus 0 seconds"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  <FilesMatch "-[A-Za-z0-9_-]{8}\.(js|css|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  <FilesMatch "^(index\.html)$">
     Header set Cache-Control "no-cache, no-store, must-revalidate"
     Header set Pragma "no-cache"
     Header set Expires "0"
   </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript image/svg+xml application/json
 </IfModule>

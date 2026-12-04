@@ -25,6 +25,7 @@ import {
   Trophy,
 } from 'lucide-react';
 import { useModalSolucoes } from '../../hooks/useModalSolucoes';
+import { whatsappUrl } from '../../utils/whatsapp';
 import { CustomSelect } from './CustomSelect';
 import { MinimalField, WhatsappIcon } from './FormPrimitives';
 import { RD_CIDADES_API } from './rdStationHelpers';
@@ -507,20 +508,13 @@ export function DiagnosticoFormFlow({
 
                     <div className="flex-1 min-w-0">
                       <span
-                        className={`block text-[14px] sm:text-[15px] font-semibold leading-snug transition-colors ${
+                        className={`block text-[15px] sm:text-[16px] font-semibold leading-snug transition-colors ${
                           isDark
                             ? 'text-white group-hover:text-primary-300'
                             : 'text-[#07111F] group-hover:text-primary-700'
                         }`}
                       >
                         {item.label}
-                      </span>
-                      <span
-                        className={`block text-[12px] font-normal mt-0.5 leading-snug sm:truncate ${
-                          isDark ? 'text-slate-400' : 'text-slate-400'
-                        }`}
-                      >
-                        {item.subtitle}
                       </span>
                     </div>
 
@@ -1061,7 +1055,7 @@ export function DiagnosticoFormFlow({
               </button>
 
               <a
-                href="https://www.google.com"
+                href={whatsappUrl(isModal ? 'diagnostic' : 'contact')}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 sm:min-w-[230px] px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-primary-500 text-white font-bold text-[15px] whitespace-nowrap hover:bg-primary-600 shadow-[0_10px_30px_rgba(229,75,65,0.28)] hover:shadow-[0_14px_34px_rgba(229,75,65,0.35)] transition-all cursor-pointer"

@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { m, AnimatePresence } from 'framer-motion';
+import { useRef, useState } from 'react';
+import { m, AnimatePresence, useInView, useReducedMotion } from 'framer-motion';
 import { useModalRxSolucoes } from '../../hooks/useModalRxSolucoes';
 
 const accordionData = [
@@ -24,6 +24,10 @@ const EcossistemaRx = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const { openModal } = useModalRxSolucoes();
   const [isRxActive, setIsRxActive] = useState(false);
+  const orbitRef = useRef<HTMLDivElement>(null);
+  const orbitVisible = useInView(orbitRef);
+  const reducedMotion = useReducedMotion();
+  const spin = orbitVisible && !reducedMotion;
 
   const toggleAccordion = (index: number) => {
     setOpenIndex(openIndex === index ? null : index);
@@ -77,6 +81,7 @@ const EcossistemaRx = () => {
               transition={{ duration: 0.8 }}
               className="relative flex items-center justify-center w-full h-[300px] md:h-[450px] lg:h-[500px] group cursor-pointer"
               data-active={isRxActive}
+              ref={orbitRef}
               onClick={() => setIsRxActive(!isRxActive)}
             >
               {/* The entire Hub Wrapper for scaling on hover */}
@@ -90,7 +95,7 @@ const EcossistemaRx = () => {
 
                 {/* Orbiting dot 1 (Ring 1) */}
                 <m.div
-                  animate={{ rotate: [0, 360] }}
+                  animate={spin ? { rotate: [0, 360] } : { rotate: 0 }}
                   transition={{ duration: 200, repeat: Infinity, ease: "linear" }}
                   className="absolute inset-[0%] pointer-events-none"
                 >
@@ -100,7 +105,7 @@ const EcossistemaRx = () => {
 
                 {/* Orbiting dot 2 (Ring 2) */}
                 <m.div
-                  animate={{ rotate: [0, -360] }}
+                  animate={spin ? { rotate: [0, -360] } : { rotate: 0 }}
                   transition={{ duration: 140, repeat: Infinity, ease: "linear" }}
                   className="absolute inset-[8%] pointer-events-none"
                 >
@@ -110,7 +115,7 @@ const EcossistemaRx = () => {
 
                 {/* Orbiting dot 3 (Ring 3) */}
                 <m.div
-                  animate={{ rotate: [0, 360] }}
+                  animate={spin ? { rotate: [0, 360] } : { rotate: 0 }}
                   transition={{ duration: 108, repeat: Infinity, ease: "linear" }}
                   className="absolute inset-[16%] pointer-events-none"
                 >
@@ -120,7 +125,7 @@ const EcossistemaRx = () => {
 
                 {/* Orbiting dot 4 (Ring 4) */}
                 <m.div
-                  animate={{ rotate: [0, -360] }}
+                  animate={spin ? { rotate: [0, -360] } : { rotate: 0 }}
                   transition={{ duration: 80, repeat: Infinity, ease: "linear" }}
                   className="absolute inset-[24%] pointer-events-none"
                 >
@@ -217,7 +222,7 @@ const EcossistemaRx = () => {
       </div>
 
       {/* SECTION 3: EXPANDABLE ACCORDION */}
-      <div className="w-full relative z-10 pb-0 pt-0">
+      <div className="w-full relative z-10 pt-0 pb-16 md:pb-20 lg:pb-24">
         <div className="container mx-auto px-5 md:px-10 xl:px-16">
           <div className="border-t-[3px] border-white/10">
             {accordionData.map((item, index) => (
@@ -225,6 +230,7 @@ const EcossistemaRx = () => {
                 {/* Accordion Header */}
                 <button
                   onClick={() => toggleAccordion(index)}
+                  aria-expanded={openIndex === index}
                   className="w-full flex items-center justify-between py-8 md:py-10 cursor-pointer group text-left"
                 >
                   <h3 className={`text-2xl md:text-3xl lg:text-4xl font-medium tracking-tight transition-colors duration-300 ${openIndex === index ? 'text-white' : 'text-white group-hover:text-[#b1a6ec]'

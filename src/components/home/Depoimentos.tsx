@@ -1,3 +1,4 @@
+import { BackgroundVideo } from '../ui/BackgroundVideo';
 import { m } from 'framer-motion';
 import { useCallback } from 'react';
 import useEmblaCarousel from 'embla-carousel-react';
@@ -167,7 +168,7 @@ const Depoimentos = () => {
                   {/* Author Profile */}
                   <div className="flex items-center gap-4 relative z-10 pt-5 border-t border-white/5 mt-auto">
                     <img 
-                      src={depoimento.image} 
+                      src={depoimento.image} loading="lazy" decoding="async"
                       alt={depoimento.author}
                       className="w-10 h-10 rounded-full object-cover border border-white/10 shrink-0 group-hover:border-primary-500/30 transition-colors"
                     />
@@ -215,15 +216,7 @@ const Depoimentos = () => {
           
           {/* Video Background */}
           <div className="absolute inset-0 -z-10 w-full h-full bg-dark-900">
-            <video
-              autoPlay
-              muted
-              loop
-              playsInline
-              className="w-full h-full object-cover"
-            >
-              <source src="/background/cta-bg-laranja-final.mp4" type="video/mp4" />
-            </video>
+            <BackgroundVideo src="/background/cta-bg-laranja-final.mp4" poster="/background/cta-bg-laranja-final-poster.webp" className="w-full h-full object-cover" />
             <div className="absolute inset-0 bg-black/10" />
           </div>
 

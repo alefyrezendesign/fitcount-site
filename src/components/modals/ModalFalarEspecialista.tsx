@@ -3,6 +3,7 @@ import { m, AnimatePresence  } from 'framer-motion';
 import { X, CheckCircle2, Loader2, AlertCircle, MessageSquare, ChevronDown, ArrowRight } from 'lucide-react';
 import { useModalEspecialista } from '../../hooks/useModalEspecialista';
 import { RDStationGhostForm, type RDStationGhostFormRef } from '../contato/RDStationGhostForm';
+import { whatsappUrl } from '../../utils/whatsapp';
 
 // ─── Tipos ───────────────────────────────────────────────────
 interface FormFields {
@@ -259,7 +260,7 @@ export default function ModalFalarEspecialista() {
                                         <p className="text-slate-600 text-[13px] mb-3">
                                             Se preferir, chame nosso time agora no WhatsApp:
                                         </p>
-                                        <a href="https://google.com.br" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center w-full gap-2 px-4 py-3 bg-[#25D366] text-white rounded-xl font-bold text-[14px] hover:bg-[#20bd5a] transition-colors cursor-pointer">
+                                        <a href={whatsappUrl('contact')} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center w-full gap-2 px-4 py-3 bg-[#25D366] text-white rounded-xl font-bold text-[14px] hover:bg-[#20bd5a] transition-colors cursor-pointer">
                                             Conversar no WhatsApp
                                         </a>
                                     </div>

@@ -10,7 +10,8 @@ const SecaoFotoFrase = () => {
       {/* Lado Esquerdo: Foto */}
       <div className="w-full min-h-[300px] md:min-h-0 md:h-full md:w-1/2 relative overflow-hidden shrink-0">
         <img 
-          src="/background/bg-foto-frase.jpg" 
+          src="/background/bg-foto-frase.webp"
+          loading="lazy" decoding="async"
           alt="Treinamento e FOco" 
           className="absolute inset-0 w-full h-full object-cover"
         />

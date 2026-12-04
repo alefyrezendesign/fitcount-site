@@ -28,6 +28,20 @@ declare global {
 }
 
 let scriptLoadPromise: Promise<void> | null = null;
+let formInitializationQueue: Promise<void> = Promise.resolve();
+
+/**
+ * RD Station injects its own jQuery/Select2 dependencies while creating a form.
+ * Creating two forms at the same time can make those global scripts race.
+ */
+export function enqueueRdFormInitialization<T>(task: () => Promise<T>): Promise<T> {
+  const result = formInitializationQueue.then(task, task);
+  formInitializationQueue = result.then(
+    () => undefined,
+    () => undefined,
+  );
+  return result;
+}
 
 /**
  * Loads the official RD Station Forms script once across all mounted ghost forms.

@@ -12,6 +12,7 @@ import {
 } from './rdStationDiagnosticoConfig';
 import type { ClubbeFormFields } from './rdStationClubbeConfig';
 import {
+  enqueueRdFormInitialization,
   executeRdGhostSubmit,
   loadRdStationScript,
   resolveCityFromRdApi,
@@ -72,12 +73,7 @@ function getElements(container: HTMLElement | null) {
 function isFormHydrated(container: HTMLElement | null): boolean {
   const els = getElements(container);
   if (!els || !els.submitButton || !els.cityInput) return false;
-  if (typeof window.jQuery !== 'function') return false;
-  try {
-    return Boolean(window.jQuery(els.cityInput).data('select2'));
-  } catch {
-    return false;
-  }
+  return Boolean(container?.querySelector('.select2-container'));
 }
 
 /**
@@ -119,40 +115,42 @@ export const RDStationClubbeGhost = forwardRef<RDStationClubbeGhostRef, Props>(
       try {
         await loadRdStationScript();
 
-        if (!container.dataset.rdInitialized && !container.querySelector('form')) {
-          container.dataset.rdInitialized = 'true';
-          if (window.RDStationForms) {
-            new window.RDStationForms(RD_CLUBBE_CONTAINER_ID, 'null').createForm();
-          }
-        }
+        const hydrated = await enqueueRdFormInitialization(async () => {
+          if (isFormHydrated(container)) return true;
 
-        const hydrated = await new Promise<boolean>((resolve) => {
-          if (isFormHydrated(container)) {
-            resolve(true);
-            return;
-          }
-
-          let settled = false;
-          const finish = (ok: boolean) => {
-            if (settled) return;
-            settled = true;
-            observer.disconnect();
-            window.clearInterval(pollId);
-            window.clearTimeout(timeoutId);
-            resolve(ok);
-          };
-
-          const check = () => {
-            if (isFormHydrated(container)) {
-              finish(true);
+          if (!container.dataset.rdInitialized && !container.querySelector('form')) {
+            container.dataset.rdInitialized = 'true';
+            if (window.RDStationForms) {
+              new window.RDStationForms(RD_CLUBBE_CONTAINER_ID, 'null').createForm();
             }
-          };
+          }
 
-          const observer = new MutationObserver(check);
-          observer.observe(container, { childList: true, subtree: true });
+          return new Promise<boolean>((resolve) => {
+            if (isFormHydrated(container)) {
+              resolve(true);
+              return;
+            }
 
-          const pollId = window.setInterval(check, 150);
-          const timeoutId = window.setTimeout(() => finish(isFormHydrated(container)), 15000);
+            let settled = false;
+            const finish = (ok: boolean) => {
+              if (settled) return;
+              settled = true;
+              observer.disconnect();
+              window.clearInterval(pollId);
+              window.clearTimeout(timeoutId);
+              resolve(ok);
+            };
+
+            const check = () => {
+              if (isFormHydrated(container)) finish(true);
+            };
+
+            const observer = new MutationObserver(check);
+            observer.observe(container, { childList: true, subtree: true });
+
+            const pollId = window.setInterval(check, 150);
+            const timeoutId = window.setTimeout(() => finish(isFormHydrated(container)), 15000);
+          });
         });
 
         updateStatus(hydrated ? 'ready' : 'error');

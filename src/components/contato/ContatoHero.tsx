@@ -2,29 +2,24 @@ import { m } from 'framer-motion';
 import ContatoForm from './ContatoForm';
 import { useModalEspecialista } from '../../hooks/useModalEspecialista';
 import { TypewriterBadge } from '../ui/TypewriterBadge';
+import { WHATSAPP_DISPLAY, whatsappUrl } from '../../utils/whatsapp';
 
 const ContatoHero = () => {
   const { openModal } = useModalEspecialista();
   return (
-    <section className="relative w-full pt-4 pb-16 md:pt-6 md:pb-24 bg-transparent overflow-hidden">
+    <section className="relative w-full pt-4 pb-16 md:pt-6 md:pb-24 bg-transparent overflow-visible">
       <div className="w-full px-4 md:px-8 xl:px-12 mx-auto">
         {/* Top Rounded Card */}
-        <div className="bg-primary-600 rounded-[24px] md:rounded-[48px] p-6 sm:p-8 md:p-12 lg:p-16 flex flex-col items-start justify-center text-left relative overflow-hidden mb-12 md:mb-24 shadow-2xl shadow-primary-900/20 min-h-[300px] md:min-h-[400px]">
+        <div className="bg-[#0b1018] rounded-[24px] md:rounded-[48px] p-6 sm:p-8 md:p-12 lg:p-16 mb-12 md:mb-24 flex flex-col items-start justify-center text-left relative overflow-hidden min-h-[300px] md:min-h-[400px] shadow-[0_10px_24px_rgba(0,0,0,0.85)]">
 
           {/* Background Image */}
           <div className="absolute inset-0 z-0 pointer-events-none">
             <img
-              src="/background/bg-contato.jpg"
+              src="/background/bg-contato.webp"
               alt="Fundo Contato"
               className="w-full h-full object-cover"
               fetchPriority="high"
             />
-          </div>
-
-          {/* Subtle Background Elements for the card (Overlays) */}
-          <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0">
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[120%] h-[150%] bg-gradient-to-b from-white/5 to-transparent opacity-50" />
-            <div className="absolute -top-1/2 right-1/4 w-[50%] h-[150%] bg-gradient-to-bl from-white/10 to-transparent rounded-full blur-[80px]" />
           </div>
 
           <div className="w-full relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
@@ -37,7 +32,7 @@ const ContatoHero = () => {
               >
                 <TypewriterBadge
                   text="CONTATO"
-                  icon={<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-white"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>}
+                  icon={<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-primary-500"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>}
                   inverted
                   autoStart
                 />
@@ -131,11 +126,10 @@ const ContatoHero = () => {
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-primary-600 w-5 h-5 md:w-[22px] md:h-[22px]"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
                 </div>
                 <div>
-                  <h4 className="text-white font-semibold mb-0.5 md:mb-1 text-[15px] md:text-base">Telefones</h4>
-                  <p className="text-white/80 text-[13px] md:text-base">
-                    (21) 2635-4903 <br />
-                    (21) 97180-7881
-                  </p>
+                  <h4 className="text-white font-semibold mb-0.5 md:mb-1 text-[15px] md:text-base">WhatsApp</h4>
+                  <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="text-white/80 text-[13px] md:text-base hover:text-white transition-colors">
+                    {WHATSAPP_DISPLAY}
+                  </a>
                 </div>
               </div>
 
@@ -148,7 +142,7 @@ const ContatoHero = () => {
                 </div>
                 <div>
                   <h4 className="text-white font-semibold mb-0.5 md:mb-1 text-[15px] md:text-base">E-mail</h4>
-                  <p className="text-white/80 text-[13px] md:text-base break-all sm:break-normal">relacionamento@fitcount.com.br</p>
+                  <a href="mailto:atendimento@fitcount.com.br" className="text-white/80 text-[13px] md:text-base break-all sm:break-normal hover:text-white transition-colors">atendimento@fitcount.com.br</a>
                 </div>
               </div>
 

@@ -23,51 +23,11 @@ const MenuPrincipal = () => {
 
 
 
-    const scrollToTopSmooth = () => {
-        const startY = window.scrollY;
-        const duration = 600;
-        const startTime = performance.now();
-
-        const easeOutExpo = (t: number) => t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
-
-        const animateScroll = (currentTime: number) => {
-            const timeElapsed = currentTime - startTime;
-            const progress = Math.min(timeElapsed / duration, 1);
-            window.scrollTo(0, startY * (1 - easeOutExpo(progress)));
-            if (timeElapsed < duration) {
-                requestAnimationFrame(animateScroll);
-            }
-        };
-        requestAnimationFrame(animateScroll);
-    };
-
-    const handleNavigation = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
-        e.preventDefault();
+    const handleNavigation = (event: React.MouseEvent<HTMLAnchorElement>, path: string) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
         setIsMenuOpen(false);
-
-        if (path === '/' || path === '/sobre' || path === '/contato') {
-            if (location.pathname === path) {
-                scrollToTopSmooth();
-            } else {
-                window.scrollTo(0, 0);
-                setTimeout(() => window.scrollTo(0, 0), 50);
-                navigate(path);
-            }
-            return;
-        }
-
-        if (path.startsWith('/#')) {
-            const hash = path.substring(2);
-            navigate(path);
-            setTimeout(() => {
-                const element = document.getElementById(hash);
-                if (element) {
-                    const offset = 80;
-                    const top = element.getBoundingClientRect().top + window.scrollY - offset;
-                    window.scrollTo({ top, behavior: 'smooth' });
-                }
-            }, 100);
-        }
+        navigate(path);
     };
 
     const navLinks = [
@@ -78,7 +38,7 @@ const MenuPrincipal = () => {
         { name: 'Ecossistema CLUBBE', path: '/#rx-solucoes', isSubItem: true },
         { name: 'Depoimentos', path: '/#depoimentos', isSubItem: true },
         { name: 'Contato', path: '/contato' },
-        { name: 'Trabalhe conosco', path: 'https://google.com.br', external: true },
+        { name: 'Trabalhe conosco', path: 'https://app.vaggou.com.br/farmacon', external: true },
     ];
 
     return (
@@ -107,6 +67,7 @@ const MenuPrincipal = () => {
 
                     <button
                         onClick={() => setIsMenuOpen(!isMenuOpen)}
+                        aria-expanded={isMenuOpen}
                         className={`group flex items-center justify-center gap-1 sm:gap-1.5 md:gap-3 px-3.5 py-2 sm:px-5 sm:py-2.5 md:py-2.5 rounded-full font-bold text-[11px] sm:text-xs md:text-sm tracking-widest uppercase transition-all duration-300 border backdrop-blur-md cursor-pointer ${isMenuOpen ? 'bg-primary-600 text-white border-transparent shadow-md' : 'bg-white/10 text-white border-white/20 hover:bg-white/20'}`}
                     >
                         <span className="mt-[1px]">{isMenuOpen ? 'Fechar' : 'Menu'}</span>

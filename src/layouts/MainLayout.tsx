@@ -1,49 +1,49 @@
-import { lazy, Suspense, useLayoutEffect } from 'react';
+import { lazy, Suspense, useLayoutEffect, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import MenuPrincipal from '../components/layout/MenuPrincipal';
 import Rodape from '../components/layout/Rodape';
 import BotaoFlutuante from '../components/layout/BotaoFlutuante';
-import { RDStationDiagnosticoGhost } from '../components/modals/RDStationDiagnosticoGhost';
-import { RDStationClubbeGhost } from '../components/modals/RDStationClubbeGhost';
+import { useModalEspecialista } from '../hooks/useModalEspecialista';
 import { useModalSolucoes } from '../hooks/useModalSolucoes';
 import { useModalRxSolucoes } from '../hooks/useModalRxSolucoes';
 
-const ModalParceiro = lazy(() => import('../components/modals/ModalParceiro'));
+const DiagnosticoGhost = lazy(async () => ({ default: (await import('../components/modals/RDStationDiagnosticoGhost')).RDStationDiagnosticoGhost }));
+const ClubbeGhost = lazy(async () => ({ default: (await import('../components/modals/RDStationClubbeGhost')).RDStationClubbeGhost }));
 const ModalSolucoes = lazy(() => import('../components/modals/ModalSolucoes'));
 const ModalFalarEspecialista = lazy(() => import('../components/modals/ModalFalarEspecialista'));
 const ModalRxSolucoes = lazy(() => import('../components/modals/ModalRxSolucoes'));
 
 const ScrollToTop = () => {
-  const { pathname, hash } = useLocation();
-
+  const { pathname, hash, key } = useLocation();
   useLayoutEffect(() => {
-    if ('scrollRestoration' in window.history) {
-      window.history.scrollRestoration = 'manual';
-    }
-
-    // Força o scroll imediatamente antes do browser pintar a nova página (evita piscadas lá embaixo)
-    if (hash) {
-      setTimeout(() => {
-        const element = document.getElementById(hash.replace('#', ''));
-        if (element) {
-          const offset = 80;
-          const top = element.getBoundingClientRect().top + window.scrollY - offset;
-          window.scrollTo({ top, behavior: 'smooth' });
-        }
-      }, 100);
+    window.history.scrollRestoration = 'manual';
+    const element = hash && document.getElementById(hash.slice(1));
+    if (element) {
+      const top = element.getBoundingClientRect().top + window.scrollY - 80;
+      window.scrollTo({ top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
     } else {
-      window.scrollTo(0, 0);
-      // Garantia dupla para browsers teimosos (Safari/Chrome History)
-      setTimeout(() => window.scrollTo(0, 0), 10);
+      window.scrollTo({ top: 0, behavior: 'instant' });
     }
-  }, [pathname, hash]);
+  }, [pathname, hash, key]);
 
   return null;
 };
 
+// Mantém a instância depois do primeiro uso para preservar saída animada e estado do RD.
+function useStarted(active: boolean) {
+  const [started, setStarted] = useState(active);
+  if (active && !started) setStarted(true);
+  return active || started;
+}
+
 const MainLayout = () => {
-  const { ghostRef, setRdStatus } = useModalSolucoes();
-  const { clubbeGhostRef, setRdStatus: setClubbeRdStatus } = useModalRxSolucoes();
+  const { pathname } = useLocation();
+  const { isOpen, ghostRef, setRdStatus } = useModalSolucoes();
+  const { isOpen: clubbeOpen, clubbeGhostRef, setRdStatus: setClubbeRdStatus } = useModalRxSolucoes();
+  const specialist = useStarted(useModalEspecialista().isOpen);
+  const diagnostic = useStarted(isOpen);
+  const diagnosticIntegration = useStarted(isOpen || pathname.replace(/\/$/, '') === '/contato');
+  const clubbe = useStarted(clubbeOpen);
 
   return (
     <>
@@ -58,15 +58,16 @@ const MainLayout = () => {
       <Rodape />
 
       {/* Instâncias únicas globais dos formulários ocultos RD Station */}
-      <RDStationDiagnosticoGhost ref={ghostRef} onStatusChange={setRdStatus} />
-      <RDStationClubbeGhost ref={clubbeGhostRef} onStatusChange={setClubbeRdStatus} />
+      <Suspense fallback={null}>
+        {diagnosticIntegration && <DiagnosticoGhost ref={ghostRef} onStatusChange={setRdStatus} />}
+        {clubbe && <ClubbeGhost ref={clubbeGhostRef} onStatusChange={setClubbeRdStatus} />}
+      </Suspense>
       
       {/* Modals globais com lazy loading */}
       <Suspense fallback={null}>
-        <ModalParceiro />
-        <ModalSolucoes />
-        <ModalRxSolucoes />
-        <ModalFalarEspecialista />
+        {diagnostic && <ModalSolucoes />}
+        {clubbe && <ModalRxSolucoes />}
+        {specialist && <ModalFalarEspecialista />}
       </Suspense>
     </>
   );

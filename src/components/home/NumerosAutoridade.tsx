@@ -70,7 +70,8 @@ const NumerosAutoridade = () => {
         <div className="w-full min-h-[300px] md:min-h-0 md:h-full md:w-1/2 relative overflow-hidden bg-surface-100 shrink-0 order-1 md:order-2">
           <div className="w-full h-full">
             <img 
-              src="/background/bg-consultor-02.jpg" 
+              src="/background/bg-consultor-02.webp"
+              loading="lazy" decoding="async"
               alt="Consultoria e Inteligência Fitness" 
               className="absolute inset-0 w-full h-full object-cover"
             />

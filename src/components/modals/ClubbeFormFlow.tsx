@@ -22,6 +22,7 @@ import {
   Rocket,
 } from 'lucide-react';
 import { useModalRxSolucoes } from '../../hooks/useModalRxSolucoes';
+import { whatsappUrl } from '../../utils/whatsapp';
 import { MinimalField, WhatsappIcon } from './FormPrimitives';
 import {
   extractDigits,
@@ -346,7 +347,7 @@ export function ClubbeFormFlow({
                     key={item.value}
                     type="button"
                     onClick={() => handleSelectInterest(item.value)}
-                    className={`group relative text-left rounded-xl sm:rounded-2xl border px-3.5 py-3.5 sm:px-5 sm:py-4 transition-all duration-200 cursor-pointer flex items-start sm:items-center gap-3 sm:gap-3.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#826bff] ${
+                    className={`group relative text-left rounded-xl sm:rounded-2xl border px-3.5 py-4 sm:px-5 sm:py-5 transition-all duration-200 cursor-pointer flex items-start sm:items-center gap-3 sm:gap-3.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#826bff] ${
                       isSelected
                         ? 'border-[#826bff] bg-[#826bff]/[0.07] shadow-[0_10px_28px_rgba(130,107,255,0.16)]'
                         : 'border-slate-200/90 bg-white hover:border-[#b1a6ec] hover:shadow-[0_10px_28px_rgba(15,23,42,0.06)] hover:-translate-y-0.5'
@@ -363,10 +364,10 @@ export function ClubbeFormFlow({
                     </div>
 
                     <div className="flex-1 min-w-0">
-                      <span className="block text-[14px] sm:text-[15px] font-semibold leading-snug text-[#07111F] group-hover:text-[#5f48e0] transition-colors">
+                      <span className="block text-[15px] sm:text-[16px] font-semibold leading-snug text-[#07111F] group-hover:text-[#5f48e0] transition-colors">
                         {item.label}
                       </span>
-                      <span className="block text-[12px] font-normal mt-0.5 leading-snug text-slate-500">
+                      <span className="block text-[12px] font-normal mt-1 sm:mt-1.5 leading-snug text-slate-500">
                         {item.subtitle}
                       </span>
                     </div>
@@ -722,7 +723,7 @@ export function ClubbeFormFlow({
               </button>
 
               <a
-                href="https://www.google.com"
+                href={whatsappUrl('clubbe')}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 sm:min-w-[230px] px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-[#826bff] text-white font-semibold text-[15px] whitespace-nowrap hover:bg-[#6f55f7] shadow-[0_10px_30px_rgba(130,107,255,0.28)] hover:shadow-[0_14px_34px_rgba(130,107,255,0.36)] transition-all cursor-pointer"

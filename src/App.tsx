@@ -1,15 +1,14 @@
 import { lazy, Suspense } from 'react';
-import { LazyMotion, domAnimation } from 'framer-motion';
+import { LazyMotion, MotionConfig, domAnimation } from 'framer-motion';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import MainLayout from './layouts/MainLayout';
 
 // Lazy loading das páginas para code-splitting
 const Home = lazy(() => import('./pages/Home'));
-const Sobre = lazy(() => import('./pages/Sobre'));
 const Contato = lazy(() => import('./pages/Contato'));
+const LegalPage = lazy(() => import('./pages/LegalPage'));
 
 // Modal Providers
-import { PartnerModalProvider } from './context/ContextoModalParceiro';
 import { SolutionsModalProvider } from './context/ContextoModalSolucoes';
 import { ModalEspecialistaProvider } from './context/ContextoModalEspecialista';
 import { ModalRxSolucoesProvider } from './context/ContextoModalRxSolucoes';
@@ -26,21 +25,22 @@ const App = () => {
     <ModalEspecialistaProvider>
       <SolutionsModalProvider>
         <ModalRxSolucoesProvider>
-          <PartnerModalProvider>
+          <MotionConfig reducedMotion="user">
             <LazyMotion features={domAnimation} strict>
               <BrowserRouter>
                 <Suspense fallback={<GlobalLoader />}>
                   <Routes>
                     <Route path="/" element={<MainLayout />}>
                       <Route index element={<Home />} />
-                      <Route path="sobre" element={<Sobre />} />
                       <Route path="contato" element={<Contato />} />
+                      <Route path="politica-de-privacidade" element={<LegalPage document="privacy" />} />
+                      <Route path="termos-de-uso" element={<LegalPage document="terms" />} />
                     </Route>
                   </Routes>
                 </Suspense>
               </BrowserRouter>
             </LazyMotion>
-          </PartnerModalProvider>
+          </MotionConfig>
         </ModalRxSolucoesProvider>
       </SolutionsModalProvider>
     </ModalEspecialistaProvider>

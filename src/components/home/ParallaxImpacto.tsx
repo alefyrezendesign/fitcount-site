@@ -28,13 +28,11 @@ const ParallaxImpacto = () => {
         className="absolute inset-0 w-full h-[140%] -top-[20%] z-0"
       >
         <img 
-          src="/background/bg-impacto.jpg" 
+          src="/background/bg-impacto.webp"
+          loading="lazy" decoding="async"
           alt="Impacto Fitcount" 
-          className="w-full h-full object-cover opacity-30 grayscale"
+          className="w-full h-full object-cover"
         />
-        {/* Dark Overlays for legibility */}
-        <div className="absolute inset-0 bg-dark-950/70 mix-blend-multiply" />
-        <div className="absolute inset-0 bg-gradient-to-t from-dark-950 via-transparent to-dark-950" />
       </m.div>
 
       {/* Content */}

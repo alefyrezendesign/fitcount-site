@@ -1,4 +1,6 @@
 
+import { whatsappUrl } from '../../utils/whatsapp';
+
 const WhatsappIcon = ({ size = 32, className = "" }: { size?: number, className?: string }) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
@@ -13,21 +15,18 @@ const WhatsappIcon = ({ size = 32, className = "" }: { size?: number, className?
 );
 
 const BotaoFlutuante = () => {
-  const handleOpenWhatsapp = () => {
-    // Redirecionamento fictício
-    window.open(`https://google.com.br`, '_blank');
-  };
-
   return (
     <div className="fixed bottom-8 right-8 sm:bottom-6 sm:right-6 md:bottom-10 md:right-10 z-[100] flex flex-col items-end">
-      <button
+      <a
+        href={whatsappUrl()}
+        target="_blank"
+        rel="noopener noreferrer"
         aria-label="Abrir atendimento pelo WhatsApp"
-        onClick={handleOpenWhatsapp}
         className="w-14 h-14 sm:w-16 sm:h-16 rounded-[20px] sm:rounded-[22px] bg-white text-primary-500 flex items-center justify-center shadow-[0_8px_30px_rgba(229,75,65,0.25)] hover:shadow-[0_15px_40px_rgba(229,75,65,0.4)] hover:-translate-y-1 transition-all duration-300 relative border border-white/10 z-10 group"
       >
         <WhatsappIcon size={28} className="sm:hidden group-hover:scale-110 transition-transform duration-300" />
         <WhatsappIcon size={32} className="hidden sm:block group-hover:scale-110 transition-transform duration-300" />
-      </button>
+      </a>
     </div>
   );
 };
